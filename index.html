@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>SOE logger</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOE">
+<meta name="format-detection" content="telephone=no">
+<style>
+:root{--bg:#141414;--red:#e50914;--card:#2a2a2a;--in:#333;--ink:#fff;--mute:#b3b3b3;--warn:#ff7a80;--gut:max(16px,4vw,env(safe-area-inset-left),env(safe-area-inset-right));--big:"HelveticaNeue-CondensedBlack","Avenir Next Condensed",Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:#141414}
+body{color-scheme:dark;margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit;touch-action:manipulation}
+button{min-height:44px;border:0;border-radius:4px;background:#ffffff2e;padding:8px 16px;font-weight:700;cursor:pointer}
+button:active{opacity:.65}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+svg{display:block}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.go{background:var(--red);color:#fff}
+.play{background:#fff;color:#000}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) var(--gut) 8px;background:linear-gradient(#000c,#0000);transition:background-color .25s}
+header.solid{background-color:#141414}
+h1{margin:0;font:400 34px/1 var(--big);color:var(--red);letter-spacing:.5px}
+#tag{flex:1;font-weight:700;opacity:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .25s}
+.solid #tag{opacity:1}
+#get{display:flex;align-items:center;gap:6px;padding-inline:12px;background:var(--red)}
+#menuBtn{background:none;padding:8px;width:44px;display:grid;place-items:center}
+main{flex:1}
+#hero{position:relative;margin-top:calc(var(--hh,60px)*-1);height:clamp(380px,56dvh,560px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 var(--gut) 8px;isolation:isolate}
+#hero>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#hero::before{content:"";position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(#14141400,#141414d9 60%,#141414)}
+#jobBtn{background:none;padding:0 8px;font:400 76px/1 var(--big);text-shadow:0 2px 16px #000a;overflow-wrap:anywhere;max-width:100%}
+#jobBtn.long{font-size:44px}
+#meta{margin:6px 0 0;font-weight:700;font-size:15px}
+#fileLine{margin:2px 0 14px;font-size:13px;color:#d2d2d2;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px}
+.two button{display:flex;align-items:center;justify-content:center;gap:8px}
+h2{margin:0;font-size:20px;line-height:1.25}
+.sec{padding:22px var(--gut) 0}
+.rail{display:flex;gap:8px;overflow-x:auto;padding:10px var(--gut) 4px;scrollbar-width:none;scroll-padding-inline:var(--gut)}
+.rail::-webkit-scrollbar,#sug::-webkit-scrollbar{display:none}
+.rail button{position:relative;flex:none;width:164px;height:96px;padding:8px 10px;overflow:hidden;display:flex;align-items:flex-end;text-align:left;direction:ltr;font-size:14px;line-height:1.2;background:linear-gradient(135deg,#a3070f,#3a0306)}
+.rail button:nth-child(5n+2){background:linear-gradient(135deg,#1d4e89,#0a1a33)}
+.rail button:nth-child(5n+3){background:linear-gradient(135deg,#8a4b12,#2c1503)}
+.rail button:nth-child(5n+4){background:linear-gradient(135deg,#17665f,#06211f)}
+.rail button:nth-child(5n){background:linear-gradient(135deg,#5b2a6e,#1c0a24)}
+.rail .i{position:absolute;right:-8px;top:-10px;width:74px;height:74px;opacity:.28;stroke-width:1.5}
+.rail span{position:relative;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
+.day{margin:14px 0 2px;font-size:14px;color:var(--mute);font-weight:700;direction:ltr;text-align:left}
+.r{direction:ltr;display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:none;border-radius:4px;padding:6px 0;font-weight:400}
+.r time{position:relative;height:60px;border-radius:4px;overflow:hidden;display:grid;place-items:center;font:400 27px/1 var(--big);font-variant-numeric:tabular-nums;letter-spacing:.5px;background:linear-gradient(135deg,#b20710,#4a0408)}
+.r>span{overflow-wrap:anywhere;font-size:15px}
+.r small{display:block;font-size:13px;color:var(--warn);font-weight:700}
+.old time{background:var(--card);color:#d2d2d2}
+.old time::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--red)}
+.old>span{color:var(--mute)}
+#findBox{position:relative;padding-top:24px}
+#findBox .i{position:absolute;inset-inline-start:calc(var(--gut) + 11px);bottom:12px;color:var(--mute);width:22px;height:22px}
+#find{padding-inline-start:44px}
+.cats{padding-top:12px;padding-bottom:0}.rail.cats button{width:auto;height:44px;background:none;border:1px solid #808080;border-radius:22px;align-items:center;font-size:15px;padding:0 16px}
+.rail.cats [aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.who small{font-size:12px;color:var(--mute);line-height:1.3}
+.link{width:100%;margin-top:12px}
+#jInfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}summary::before{content:"+";font-size:22px;margin-inline-end:10px}[open]>summary::before{content:"−"}
+.alert{color:var(--warn)}
+.note{color:var(--mute);margin:10px 0 0}
+#pend,#older{width:100%;margin-top:12px}
+#work{padding-bottom:26px}
+#empty{padding:calc(6dvh + 20px) var(--gut);text-align:center;max-width:520px;margin:auto}
+#empty h2{font-size:30px}
+#empty p{color:var(--mute)}
+.who{display:grid;gap:8px;justify-items:center;background:none;padding:0;font-weight:400;color:#d2d2d2;overflow-wrap:anywhere;align-content:start}
+.who i{width:100%;max-width:120px;aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font:400 38px/1 var(--big);color:#fff;background:linear-gradient(145deg,#e50914,#8a0510)}
+.who:nth-child(4n+2) i{background:linear-gradient(145deg,#2a7de1,#123c78)}
+.who:nth-child(4n+3) i{background:linear-gradient(145deg,#e0a010,#7d4a02)}
+.who:nth-child(4n) i{background:linear-gradient(145deg,#1fa38a,#0a4a40)}
+.who.add i{background:none;border:2px solid #808080;color:#b3b3b3}
+.who[aria-current=true]{color:#fff;font-weight:700}.who[aria-current=true] i{outline:3px solid #fff;outline-offset:-3px}
+#first{width:132px;margin:26px auto 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}#jobs{display:contents}
+input,textarea{width:100%;min-height:46px;border:1px solid #0000;border-radius:4px;background:var(--in);padding:9px 12px;font-size:16px;-webkit-appearance:none;appearance:none}
+::placeholder{color:#a8a8a8;opacity:1}
+textarea{resize:vertical;display:block}
+#bar{position:sticky;bottom:0;z-index:2;background:#000;border-top:1px solid #2a2a2a;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom))}
+#bar>div,.sec,.rail,header{width:100%;max-width:1100px;margin-inline:auto}
+#bar .set{border-color:var(--red)}
+#bar label{font-size:13px;color:var(--mute);display:grid;gap:3px}
+#bar label input{color:#fff;min-height:44px}
+#sug{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;direction:ltr;scrollbar-width:none}
+#sug button{flex:none;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;font-size:15px;border-radius:22px}
+.w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+.line{display:flex;gap:8px;align-items:stretch}
+#text{flex:1;resize:none;max-height:140px;min-height:48px}
+#bar .go{font-size:17px;padding-inline:22px}
+#msg{margin:0;font-size:14px}#msg:not(:empty){padding-top:8px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92dvh;background:#232323;color:#fff;border-radius:14px 14px 0 0;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000c}
+dialog form,.sh{display:grid;gap:14px;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+dialog h2{font-size:23px}
+dialog label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+dialog label :is(input,textarea){color:#fff;background:#3a3a3a}
+.hint{margin:0;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.end{display:flex;flex-wrap:wrap;gap:8px}.end .go{flex:1}
+.del{color:var(--warn)}
+#menuDlg .sh{gap:0}#menuDlg .hint{padding:6px 0 10px}
+#menuDlg button{width:100%;text-align:start;background:none;border-radius:0;border-top:1px solid #3d3d3d;padding:13px 0;font-weight:400}
+#toast{position:fixed;z-index:3;inset-inline:14px;top:calc(var(--hh,0px) + 8px);max-width:480px;margin-inline:auto;background:#fff;color:#000;border-radius:4px;padding:4px 14px;display:flex;align-items:center;gap:8px;min-height:50px;font-weight:700}
+#toast span{flex:1;overflow-wrap:anywhere}
+#toast button{background:none;color:#b20710}
+@media(min-width:680px){dialog{margin:auto;border-radius:10px}.r{grid-template-columns:140px minmax(0,1fr)}.r time{height:78px;font-size:34px}.rail button{width:220px;height:124px;font-size:16px}#jobBtn{font-size:104px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="s-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="s-men" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></symbol>
+<symbol id="s-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="s-dial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-5M6 14h1M17 14h1M12 6v1"/></symbol>
+<symbol id="s-go" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l4 3v3h-8zM6 19a2 2 0 100-4 2 2 0 000 4zM17.500 19a2 2 0 100-4 2 2 0 000 4z"/></symbol>
+<symbol id="s-rig" viewBox="0 0 24 24"><path d="M5 21L11 3h2l6 18M3 21h18M8 13h8M9.500 8h5M7 17l9-4M17 17l-9-4"/></symbol>
+<symbol id="s-valve" viewBox="0 0 24 24"><path d="M3 10l9 5 9-5v10l-9-5-9 5zM12 15V6M7 5h10"/></symbol>
+</svg>
+<header>
+  <h1>SOE</h1><bdi id="tag"></bdi>
+  <button id="get" type="button" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-t>تنزيل Excel</span></button>
+  <button id="menuBtn" type="button" data-a="القائمة"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</header>
+
+<main>
+  <section id="empty">
+    <h2 data-t>ابدأ ملف SOE</h2>
+    <p data-t>أدخل بيانات البئر مرة واحدة، ثم سجّل الأحداث. تخرج كلها في ملف Excel جاهز.</p>
+    <button id="first" class="who add" type="button"><i>+</i><span class="nw"></span></button>
+    <button id="first2" class="link" type="button" data-t>فتح ملف Excel موجود</button>
+  </section>
+  <div id="work" hidden>
+    <section id="hero">
+      <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12060a"/><stop offset=".45" stop-color="#5c0a12"/><stop offset=".72" stop-color="#d43a1c"/></linearGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a"/><stop offset=".25" stop-color="#ff8a3080"/><stop offset="1" stop-color="#ff4a1000"/></radialGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e1412"/><stop offset="1" stop-color="#140507"/></linearGradient>
+        </defs>
+        <rect width="400" height="460" fill="url(#sky)"/>
+        <path d="M0 214q60-16 130-6t140-8 130 4v22q-90-10-180 0T0 230z" fill="#8d1a16" opacity=".6"/>
+        <circle cx="62" cy="128" r="120" fill="url(#glow)"/>
+        <rect y="306" width="400" height="154" fill="url(#sea)"/>
+        <path d="M30 318h90M10 332h130M44 348h70M250 326h110M280 342h70" stroke="#ff8a50" stroke-width="2" opacity=".55"/>
+        <path d="M62 146c-16-12-12-30-1-42 0 10 6 12 8 4 2-10-2-16-6-24 18 8 26 24 22 40-2 12-10 20-23 22z" fill="#ff9a32"/><path d="M63 144c-8-7-7-16 0-24 1 7 5 8 8 3 4 10 1 18-8 21z" fill="#fff0b8"/>
+        <g fill="none" stroke="#0b0406" stroke-linecap="square">
+          <path d="M64 148L176 240M64 156L176 254" stroke-width="4"/><path d="M80 162v7M96 175v8M112 188v9M128 201v11M144 214v12M160 227v13" stroke-width="3"/>
+          <path d="M214 232L240 74h14l26 158" stroke-width="6"/><path d="M219 204l56-22M224 176l47-22M228 148l39-20M233 120l30-18M275 204l-52-26M271 176l-43-26M267 150l-35-26M262 124l-25-22" stroke-width="3"/>
+          <path d="M188 268L176 330M322 268l12 62M232 268v62M278 268v62M188 268l46 56M322 268l-46 56M234 296h42" stroke-width="7"/>
+          <path d="M318 214L352 130 392 158M352 130l-10 84M392 158v34" stroke-width="4"/>
+        </g>
+        <path d="M170 240h166v30H170zM182 214h34v26h-34zM284 206h44v34h-44zM236 66h22v10h-22z" fill="#0b0406"/>
+        <path d="M190 222h7v6h-7zM202 222h7v6h-7zM292 214h8v7h-8zM306 214h8v7h-8zM182 250h10v5h-10zM216 250h10v5h-10zM250 250h10v5h-10zM284 250h10v5h-10zM316 250h10v5h-10z" fill="#ffd27a"/>
+        <path d="M247 56v12" stroke="#0b0406" stroke-width="3"/><circle cx="247" cy="55" r="3" fill="#ff3030"/>
+      </svg>
+      <button id="jobBtn" type="button"></button>
+      <p id="meta"></p>
+      <p id="fileLine"></p>
+      <div class="two">
+        <button id="write" class="play" type="button"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l14 8-14 8z"/></svg><span data-t>سجّل حدثًا</span></button>
+        <button id="wells" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span data-t>الملفات</span></button>
+      </div>
+    </section>
+    <section id="ready"><h2 class="sec" data-t>أحداث جاهزة: اضغط للتسجيل</h2><div id="cats" class="rail cats"></div><div id="chips" class="rail"></div></section>
+    <div id="findBox" class="sec"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="find" type="search" data-p="بحث في الأحداث"></div>
+    <section class="sec">
+      <h2 data-t>أحداثك الجديدة</h2>
+      <div id="rows"></div>
+      <p id="none" class="note" hidden></p>
+    </section>
+    <section id="inFile" class="sec">
+      <h2 data-t>موجودة في ملف Excel</h2>
+      <div id="oldRows"></div>
+      <button id="older" type="button" data-t>عرض الأقدم</button>
+    </section>
+  </div>
+</main>
+
+<form id="bar" hidden><div>
+  <div id="sug" hidden></div>
+  <div class="w">
+    <label><span data-t>اليوم</span><input id="day" type="date"></label>
+    <label><span data-t>الساعة (فارغة = الآن)</span><input id="time" type="time"></label>
+  </div>
+  <div class="line">
+    <textarea id="text" dir="auto" rows="1" autocomplete="off" data-p="مثال: 1430 فتح البئر"></textarea>
+    <button class="go" data-t>سجّل</button>
+  </div>
+  <p id="msg" role="status"></p>
+</div></form>
+
+<dialog id="evDlg" aria-labelledby="evT"><form id="evForm">
+  <h2 id="evT" data-t>تعديل الحدث</h2>
+  <label><span data-t>التاريخ والوقت</span><input id="eTime" type="datetime-local" required></label>
+  <label><span data-t>الحدث</span><textarea id="eText" dir="auto" required rows="4"></textarea></label>
+  <p id="eRaw" class="hint"></p>
+  <div class="end"><button class="go" data-t>حفظ</button><button id="eDel" type="button" class="del" data-t>حذف</button><button type="button" data-x data-t>إلغاء</button></div>
+</form></dialog>
+
+<dialog id="jobDlg" aria-labelledby="jobT"><form id="jobForm">
+  <h2 id="jobT"></h2>
+  <p id="jSrc" class="hint"></p>
+  <div id="jInfo"></div>
+  <label><span data-t>اسم ملف Excel</span><input id="jOut" dir="ltr" autocomplete="off"></label>
+  <details id="jMore"><summary data-t>الأحداث الجاهزة</summary><label><span data-t>حدث في كل سطر. ابدأ عنوان القسم بعلامة #</span><textarea id="jQuick" dir="ltr" rows="9"></textarea></label></details>
+  <div class="end"><button class="go" data-t>حفظ</button><button id="jDel" type="button" class="del" data-t>حذف</button><button type="button" data-x data-t>إلغاء</button></div>
+</form></dialog>
+
+<dialog id="getDlg" aria-labelledby="gt"><form id="getForm">
+  <h2 id="gt" data-t>تنزيل Excel</h2>
+  <label><span data-t>اسم الملف</span><input id="gName" dir="ltr" required autocomplete="off"></label>
+  <p id="gInfo" class="hint"></p>
+  <p id="gWarn" class="hint alert"></p>
+  <div class="end"><button class="go" data-t>تنزيل</button><button type="button" data-x data-t>إلغاء</button></div>
+</form></dialog>
+
+<dialog id="listDlg" aria-labelledby="lt"><div class="sh">
+  <h2 id="lt" data-t>في أي ملف تسجّل؟</h2>
+  <div class="grid"><div id="jobs"></div><button id="newJob" class="who add" type="button"><i>+</i><span class="nw"></span></button></div>
+  <button id="openXl" type="button" data-t>فتح ملف Excel موجود</button>
+  <button type="button" data-x data-t>إغلاق</button>
+</div></dialog>
+
+<dialog id="menuDlg" aria-labelledby="mt"><div class="sh">
+  <h2 id="mt" data-t>القائمة</h2>
+  <p id="status" class="hint" role="status"></p>
+  <button id="mCopy" type="button" data-t>نسخ الأحداث كنص</button>
+  <button id="mEdit" type="button" data-t>تعديل بيانات الملف والأحداث الجاهزة</button>
+  <button id="mTpl" type="button" data-t>تغيير النموذج الفاضي</button>
+  <button id="mBackup" type="button" data-t>حفظ نسخة احتياطية</button>
+  <button id="mRestore" type="button" data-t>استعادة نسخة احتياطية</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <input id="xl" type="file" accept=".json,application/json,.xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12" hidden>
+  <button id="mLang" type="button">English</button>
+  <button type="button" data-x data-t>إغلاق</button>
+</div></dialog>
+
+<div id="toast" role="status" hidden><span></span><button type="button" data-t>تراجع</button></div>
+
+<script>
+/* Excel engine: opens the person's own SOE workbook and writes events after its last row; everything else stays as it was */
+const XL=(()=>{
+const pad=n=>String(n).padStart(2,'0');
+const addDay=(s,n)=>new Date(Date.parse(s+'T00:00Z')+n*864e5).toISOString().slice(0,10);
+const same=s=>s.toLowerCase().replace(/[\s.]+/g,' ').trim();
+/* ---------- zip: unchanged parts are copied byte for byte ---------- */
+const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc=u=>{let c=~0;for(const b of u)c=T[(c^b)&255]^(c>>>8);return ~c>>>0};
+const pipe=async(u,s)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
+function unzip(u){
+  const v=new DataView(u.buffer,u.byteOffset,u.byteLength),out=new Map();let e=u.length-22;
+  while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw Error('هذا ليس ملف Excel صالحًا.');
+  let p=v.getUint32(e+16,true);
+  for(let i=v.getUint16(e+10,true);i--;){
+    const m=v.getUint16(p+10,true),c=v.getUint32(p+16,true),cs=v.getUint32(p+20,true),us=v.getUint32(p+24,true),n=v.getUint16(p+28,true),o=v.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u.subarray(p+46,p+46+n)),st=o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true);
+    out.set(name,{m,c,us,d:u.subarray(st,st+cs)});p+=46+n+v.getUint16(p+30,true)+v.getUint16(p+32,true);
+  }
+  return out;
+}
+const read=async(z,n)=>{const f=z.get(n);if(!f)return '';return new TextDecoder().decode(f.m?await pipe(f.d,new DecompressionStream('deflate-raw')):f.d)};
+const write=async(z,n,s)=>{const u=new TextEncoder().encode(s);z.set(n,{m:8,c:crc(u),us:u.length,d:await pipe(u,new CompressionStream('deflate-raw'))})};
+function zip(z){
+  const parts=[],cd=[];let off=0,cl=0;
+  for(const [n,f] of z){
+    const nb=new TextEncoder().encode(n),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));
+    h.setUint32(0,0x04034b50,true);c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);
+    for(const [d,b] of [[h,4],[c,6]]){d.setUint16(b,20,true);d.setUint16(b+2,2048,true);d.setUint16(b+4,f.m,true);d.setUint16(b+8,0x21,true);d.setUint32(b+10,f.c,true);d.setUint32(b+14,f.d.length,true);d.setUint32(b+18,f.us,true);d.setUint16(b+22,nb.length,true)}
+    c.setUint32(42,off,true);parts.push(h.buffer,nb,f.d);cd.push(c.buffer,nb);off+=30+nb.length+f.d.length;cl+=46+nb.length;
+  }
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,z.size,true);e.setUint16(10,z.size,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,e.buffer]);
+}
+
+/* ---------- workbook ---------- */
+const xml=s=>new DOMParser().parseFromString(s,'application/xml');
+const els=(n,t)=>[...n.getElementsByTagNameNS('*',t)];
+const str=d=>{const s=new XMLSerializer().serializeToString(d);return s.startsWith('<?xml')?s:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+s};
+const colNo=r=>[...r.replace(/[^A-Z]/g,'')].reduce((a,c)=>a*26+c.charCodeAt(0)-64,0);
+const colName=n=>{let s='';for(;n;n=(n-1)/26|0)s=String.fromCharCode(65+(n-1)%26)+s;return s};
+const cellsOf=r=>[...r.children].filter(c=>c.localName==='c');
+const toWhen=(n,b)=>new Date(Math.round((n+(b?1462:0)-25569)*1440)*6e4).toISOString().slice(0,16).replace('T',' ');
+
+/* places of the job details: a label with its value beside it or after the colon, and the two lines on top of the events page */
+const LAB=[['field',/^\s*field\s*:/i],['rig',/^\s*rig\s*:/i],['type',/^\s*well\s*type\s*:/i],['well',/^\s*well\s*(name|no\.?)?\s*:/i],['date',/^\s*test\s*date\s*:/i],['report',/^\s*(report\s*(number|no\.?)|job\s*id)\s*:/i],['os',/^\s*o(il)?s\w*\s+representative\s*:/i],['rep',/^\s*\w+\s+representative\s*:/i]];
+function slots(doc,path,val,H){
+  const L=[],used=new Set(),free=[],mg=els(doc,'mergeCell').map(m=>m.getAttribute('ref').split(':'));
+  for(const r of els(doc,'row')){const n=+r.getAttribute('r');if(!H&&n>60)break;
+    for(const c of cellsOf(r)){const t=val(c),ref=c.getAttribute('r');if(!t.trim()||used.has(ref))continue;
+      const f=LAB.find(x=>x[1].test(t));
+      if(!f){if(!t.includes(':'))free.push({n,ref,t});continue}
+      const pre=/^[^:]*:\s*/.exec(t)[0],label=pre.replace(/:\s*$/,'').trim();
+      if(t.length>pre.length||(H&&n>H.r)){L.push({k:f[0],path,ref,n,label,pre:/\s$/.test(pre)?pre:pre+' ',v:t.slice(pre.length).trim()});continue}
+      const e=mg.find(m=>m[0]===ref)?.[1]||ref,to=colName(colNo(e)+1)+n,x=cellsOf(r).find(y=>y.getAttribute('r')===to);
+      used.add(to);L.push({k:f[0],path,ref:to,n,label,pre:'',v:val(x).trim()});
+    }}
+  if(H){const top=free.filter(x=>x.n<H.r&&!/sequence|events/i.test(x.t)&&!used.has(x.ref));if(top.length>1)[['platform',top[0]],['well',top[1]]].forEach(([k,x])=>L.push({k,path,ref:x.ref,n:x.n,label:'',pre:'',v:x.t.trim()}))}
+  else{const g=L.find(x=>x.k==='field'),x=g&&free.find(x=>x.n<g.n);if(x)L.push({k:'client',path,ref:x.ref,n:x.n,label:'',pre:'',v:x.t.trim()})}
+  return L;
+}
+async function openBook(u){
+  const z=unzip(u),wb=xml(await read(z,'xl/workbook.xml')),rel=xml(await read(z,'xl/_rels/workbook.xml.rels'));
+  const base=/^(1|true)$/.test(els(wb,'workbookPr')[0]?.getAttribute('date1904')||'');
+  const ss=z.has('xl/sharedStrings.xml')?els(xml(await read(z,'xl/sharedStrings.xml')),'si').map(s=>els(s,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('')):[];
+  const st=xml(await read(z,'xl/styles.xml')),custom={};els(st,'numFmt').forEach(f=>custom[f.getAttribute('numFmtId')]=f.getAttribute('formatCode'));
+  const xfs=[...(els(st,'cellXfs')[0]?.children||[])].map(x=>+x.getAttribute('numFmtId'));
+  const isDate=s=>{const f=xfs[+s];return s!=null&&((f>=14&&f<=22)||(f>=45&&f<=47)||/[ymdhs]/i.test((custom[f]||'').replace(/"[^"]*"|\[[^\]]*\]|\\./g,'').replace(/general/i,'')))};
+  const val=c=>{if(!c)return '';const t=c.getAttribute('t'),v=els(c,'v')[0]?.textContent;return t==='s'?ss[+v]??'':t==='inlineStr'?els(c,'t').map(x=>x.textContent).join(''):v??''};
+  const sheets=els(wb,'sheet');
+  for(let i=0;i<sheets.length;i++){
+    const id=sheets[i].getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+    const tg=els(rel,'Relationship').find(r=>r.getAttribute('Id')===id)?.getAttribute('Target')||'';
+    const path=tg.startsWith('/')?tg.slice(1):'xl/'+tg;if(!z.has(path))continue;
+    const doc=xml(await read(z,path)),rows=els(doc,'row');let H=null;
+    for(const r of rows){const c={};for(const x of cellsOf(r)){const t=val(x).trim(),n=colNo(x.getAttribute('r'));
+      if(/^date\b/i.test(t))c.d??=n;else if(/^time\b/i.test(t))c.t??=n;else if(/^(sequence of )?(events?|descriptions?|operations?|activit(y|ies)|remarks?)\b/i.test(t))c.e??=n}
+      if(c.t&&c.e){H={...c,r:+r.getAttribute('r')};break}}
+    if(!H)continue;
+    let foot=0,last=H.r,day='',dateStyle=null;const evs=[];
+    for(const r of rows){const n=+r.getAttribute('r');if(n<=H.r)continue;
+      const by={};cellsOf(r).forEach(c=>by[colNo(c.getAttribute('r'))]=c);
+      if(Object.entries(by).some(([k,c])=>+k!==H.e&&/representative|signature|prepared by|approved by|supervisor/i.test(val(c)))){foot=n;break}
+      const D=H.d?val(by[H.d]):'',Tm=val(by[H.t]),E=val(by[H.e]).trim();
+      if(D!==''||Tm!==''||E)last=n;
+      if(D!==''){if(isFinite(D))day=toWhen(Math.floor(+D),base).slice(0,10);if(isDate(by[H.d].getAttribute('s')))dateStyle=by[H.d].getAttribute('s')}
+      let w='';if(Tm!==''&&isFinite(Tm)){if(+Tm>=1){w=toWhen(+Tm,base);day=w.slice(0,10)}else if(day)w=day+' '+toWhen(25569-(base?1462:0)+ +Tm,base).slice(11)}
+      if(E)evs.push({when:w,text:E,full:+Tm>=1});
+    }
+    const S=slots(doc,path,val,H);
+    for(const s of sheets){const id=s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'),g=els(rel,'Relationship').find(r=>r.getAttribute('Id')===id)?.getAttribute('Target')||'',p=g.startsWith('/')?g.slice(1):'xl/'+g;
+      if(p!==path&&z.has(p)&&/worksheets\//.test(p)){const L=slots(xml(await read(z,p)),p,val);if(L.some(x=>x.k==='field')&&L.length>3)S.push(...L)}}
+    const head={};for(const x of S){head[x.k]??={v:x.v,label:x.label};head[x.k].v||=x.v;if(x.label&&x.path!==path)head[x.k].label=x.label}
+    return {u,name:sheets[i].getAttribute('name'),idx:i,path,H,foot,last,evs,dateStyle,isDate,base,slots:S,head};
+  }
+  throw Error('لم أجد في الملف صف عناوين فيه Time وEvents.');
+}
+
+async function setHead(z,B,info,doc){
+  const by={};for(const x of B.slots)if(info[x.k]!=null&&info[x.k]!==x.v)(by[x.path]??=[]).push(x);
+  for(const p in by){const d=p===B.path?doc:xml(await read(z,p)),R=d.documentElement,mk=t=>d.createElementNS(R.namespaceURI,(R.prefix?R.prefix+':':'')+t);
+    for(const x of by[p]){const r=els(d,'row').find(r=>+r.getAttribute('r')===x.n),n=colNo(x.ref);let c=cellsOf(r).find(c=>c.getAttribute('r')===x.ref);
+      if(!c){c=mk('c');c.setAttribute('r',x.ref);r.insertBefore(c,cellsOf(r).find(y=>colNo(y.getAttribute('r'))>n)||null)}
+      const i=mk('is'),t=mk('t');t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');t.textContent=x.pre+info[x.k];i.append(t);c.replaceChildren(i);c.setAttribute('t','inlineStr')}
+    if(d!==doc)await write(z,p,str(d))}
+}
+async function fillBook(B,events,info={}){
+  const z=unzip(B.u),doc=xml(await read(z,B.path)),root=doc.documentElement,NS=root.namespaceURI,sd=els(doc,'sheetData')[0];
+  await setHead(z,B,info,doc);
+  const {H,base}=B,known=new Set(B.evs.map(e=>e.when+'|'+same(e.text)));
+  const add=events.filter(e=>!known.has(e.when+'|'+same(e.text))).sort((a,b)=>a.when<b.when?-1:a.when>b.when?1:0);
+  const byR=new Map(els(sd,'row').map(r=>[+r.getAttribute('r'),r])),F=B.foot-(B.foot-1>B.last?1:0),k=F?Math.max(0,add.length-(F-1-B.last)):0;
+  const mk=(t,a={})=>{const e=doc.createElementNS(NS,(root.prefix?root.prefix+':':'')+t);for(const x in a)e.setAttribute(x,a[x]);return e};
+  let merges=els(doc,'mergeCell').map(m=>m.getAttribute('ref'));
+  const shift=s=>s.replace(/(\$?[A-Z]{1,3}\$?)(\d+)(?![\d(])/g,(m,c,n)=>+n>=F?c+(+n+k):m);
+  if(k){
+    for(const n of [...byR.keys()].filter(n=>n>=F).sort((a,b)=>b-a)){const r=byR.get(n);byR.delete(n);byR.set(n+k,r);r.setAttribute('r',n+k);cellsOf(r).forEach(c=>c.setAttribute('r',shift(c.getAttribute('r'))))}
+    merges=merges.map(shift);
+    els(sd,'f').forEach(f=>{f.textContent=shift(f.textContent);if(f.hasAttribute('ref'))f.setAttribute('ref',shift(f.getAttribute('ref')))});
+    for(const t of ['conditionalFormatting','dataValidation'])els(doc,t).forEach(x=>x.hasAttribute('sqref')&&x.setAttribute('sqref',shift(x.getAttribute('sqref'))));
+    els(doc,'hyperlink').forEach(x=>x.setAttribute('ref',shift(x.getAttribute('ref'))));
+    const wb=xml(await read(z,'xl/workbook.xml'));let ch=false;
+    els(wb,'definedName').forEach(d=>{if(d.getAttribute('localSheetId')===String(B.idx)){d.textContent=d.textContent.replace(/(\$[A-Z]{1,3}\$)(\d+)/g,(m,c,n)=>+n>=F?c+(+n+k):m);ch=true}});
+    if(ch)await write(z,'xl/workbook.xml',str(wb));
+    const rp=B.path.replace(/([^/]+)$/,'_rels/$1.rels');
+    if(z.has(rp))for(const r of els(xml(await read(z,rp)),'Relationship'))if(/\/drawing$/.test(r.getAttribute('Type'))){
+      const p='xl/'+r.getAttribute('Target').replace(/^(\.\.\/|\/xl\/)/,''),d=z.has(p)&&xml(await read(z,p));if(!d)continue;
+      els(d,'row').forEach(x=>{if(+x.textContent>=F-1)x.textContent=+x.textContent+k});await write(z,p,str(d))}
+  }
+  /* an empty form: every row takes the look of the row whose event cell already spans the page */
+  const span=B.last>H.r?0:merges.map(m=>m.match(/\d+/g).map(Number)).filter(a=>a[0]===a[1]&&a[0]>H.r&&(!F||a[0]<F)).map(a=>a[0]).sort((a,b)=>a-b)[0];
+  const model=byR.get(B.last>H.r?B.last:span||H.r+1),mr=model&&+model.getAttribute('r');
+  const mStyle={};model&&cellsOf(model).forEach(c=>mStyle[colNo(c.getAttribute('r'))]=c.getAttribute('s'));
+  const rowsIn=m=>m.match(/\d+/g).map(Number),mMerge=mr?merges.filter(m=>rowsIn(m).every(n=>n===mr)):[];
+  const width=n=>{const c=els(doc,'col').find(c=>+c.getAttribute('min')<=n&&n<=+c.getAttribute('max'));return +(c?.getAttribute('width')||els(doc,'sheetFormatPr')[0]?.getAttribute('defaultColWidth')||9)};
+  const hs={};for(const [n,r] of byR)if(n>H.r&&n<=B.last){const h=r.getAttribute('ht');if(h)hs[h]=(hs[h]||0)+1}
+  const baseH=+(Object.keys(hs).sort((a,b)=>hs[b]-hs[a])[0]||model?.getAttribute('ht')||els(doc,'sheetFormatPr')[0]?.getAttribute('defaultRowHeight')||15);
+  const ensure=n=>{
+    let r=byR.get(n);const free=!merges.some(m=>{const a=rowsIn(m);return a[0]<=n&&n<=(a[1]??a[0])});
+    const alike=mMerge.length&&mMerge.every(m=>merges.includes(m.replace(/\d+/g,n)));
+    if(r){if((free||alike)&&mMerge.length){for(const s in mStyle){let c=cellsOf(r).find(c=>colNo(c.getAttribute('r'))===+s);if(!c){c=mk('c',{r:colName(+s)+n});r.insertBefore(c,cellsOf(r).find(x=>colNo(x.getAttribute('r'))>+s)||null)}if(mStyle[s]!=null)c.setAttribute('s',mStyle[s])}if(free)mMerge.forEach(m=>merges.push(m.replace(/\d+/g,n)))}return r}
+    r=mk('row',{r:n,ht:baseH,customHeight:1});for(const s in mStyle){const c=mk('c',{r:colName(+s)+n});if(mStyle[s]!=null)c.setAttribute('s',mStyle[s]);r.append(c)}
+    const nx=[...byR.keys()].filter(x=>x>n).sort((a,b)=>a-b)[0];sd.insertBefore(r,nx?byR.get(nx):null);byR.set(n,r);
+    if(free)mMerge.forEach(m=>merges.push(m.replace(/\d+/g,n)));
+    return r};
+  const put=(r,n,col,v,s)=>{
+    let c=cellsOf(r).find(c=>colNo(c.getAttribute('r'))===col);
+    if(!c){c=mk('c',{r:colName(col)+n});r.insertBefore(c,cellsOf(r).find(x=>colNo(x.getAttribute('r'))>col)||null)}
+    c.replaceChildren();c.removeAttribute('t');if(s!=null)c.setAttribute('s',s);
+    if(typeof v==='number'){const e=mk('v');e.textContent=v;c.append(e)}
+    else{c.setAttribute('t','inlineStr');const i=mk('is'),t=mk('t');t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');t.textContent=v;i.append(t);c.append(i)}};
+  const styleAt=(r,col)=>cellsOf(r).find(c=>colNo(c.getAttribute('r'))===col)?.getAttribute('s')??null;
+  const pickDate=(...a)=>a.find(s=>s!=null&&B.isDate(s))??null;
+  const prev=B.evs.filter(e=>e.when).at(-1);let day=prev?.when.slice(0,10)||'';const full=prev?prev.full:!H.d;
+  add.forEach((e,i)=>{
+    const n=B.last+1+i,r=ensure(n),d=e.when.slice(0,10),ser=Date.parse(e.when.replace(' ','T')+'Z')/864e5+25569-(base?1462:0);
+    r.removeAttribute('spans');
+    if(H.d&&d!==day){const s=pickDate(styleAt(r,H.d),B.dateStyle);put(r,n,H.d,s!=null?Math.floor(ser):d,s)}day=d;
+    const s=pickDate(styleAt(r,H.t),mStyle[H.t]);put(r,n,H.t,s!=null?(full?ser:ser%1):(H.d?'':d+' ')+e.when.slice(11),s);
+    put(r,n,H.e,e.text,styleAt(r,H.e)??mStyle[H.e]);
+    const m=merges.find(m=>m.startsWith(colName(H.e)+n+':'));let w=0;for(let c=H.e,end=m?colNo(m.split(':')[1]):H.e;c<=end;c++)w+=width(c);
+    const need=Math.ceil(e.text.length*1.1/w)*baseH;if(need>baseH&&need>+(r.getAttribute('ht')||0)){r.setAttribute('ht',need);r.setAttribute('customHeight',1)}
+  });
+  const mc=els(doc,'mergeCells')[0];if(mc){mc.replaceChildren(...merges.map(m=>mk('mergeCell',{ref:m})));mc.setAttribute('count',merges.length)}
+  els(doc,'dimension')[0]?.remove();await write(z,B.path,str(doc));
+  if(z.has('xl/calcChain.xml')){z.delete('xl/calcChain.xml');
+    for(const [p,t,a] of [['[Content_Types].xml','Override','PartName'],['xl/_rels/workbook.xml.rels','Relationship','Target']]){const d=xml(await read(z,p));els(d,t).filter(x=>/calcChain/.test(x.getAttribute(a))).forEach(x=>x.remove());await write(z,p,str(d))}}
+  if(z.delete('xl/vbaProject.bin')){
+    const wn=xml(await read(z,'xl/workbook.xml'));els(wn,'definedName').forEach(d=>{if(['xlm','vbProcedure','function'].some(k=>/^(1|true)$/.test(d.getAttribute(k)||'')))d.remove()});await write(z,'xl/workbook.xml',str(wn));
+    const ct=xml(await read(z,'[Content_Types].xml'));els(ct,'Override').forEach(x=>{if(/vbaProject/.test(x.getAttribute('ContentType')))x.remove();else if(x.getAttribute('PartName')==='/xl/workbook.xml')x.setAttribute('ContentType','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml')});await write(z,'[Content_Types].xml',str(ct));
+    const rl=xml(await read(z,'xl/_rels/workbook.xml.rels'));els(rl,'Relationship').filter(x=>/vbaProject$/.test(x.getAttribute('Type'))).forEach(x=>x.remove());await write(z,'xl/_rels/workbook.xml.rels',str(rl))}
+  return {blob:zip(z),added:add.length};
+}
+
+/* ---------- reading what was typed ---------- */
+const digits=s=>s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
+function parse(text,day){
+  let prev=null,d=day,dated=false;
+  return digits(text).split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{
+    const q=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s),g=/^(\d{1,2})[\/-](\d{1,2})(?:[\/-](\d{4}))?$/.exec(s),iso=q?q[1]+'-'+pad(+q[2])+'-'+pad(+q[3]):g?(g[3]||day.slice(0,4))+'-'+pad(+g[2])+'-'+pad(+g[1]):'';
+    if(iso&&new Date(iso+'T00:00Z').getTime()&&new Date(iso+'T00:00Z').toISOString().slice(0,10)===iso){d=iso;dated=true;prev=null;return null}
+    let h,m,rest=s,x=/^(\d{1,2})(?::(\d{2}))?\s*(am|pm|ص|م)(?=\s|$)/i.exec(s);
+    if(x&&+x[1]>0&&x[1]<=12){h=x[1]%12+(/pm|م/i.test(x[3])?12:0);m=+(x[2]||0)}
+    else if((x=/^(\d{1,2}):(\d{2})(?!\d)/.exec(s))||(x=/^(\d{1,2})(\d{2})(?=\s|$)(?!\s*(psi|bbl|bpd|bopd|ft|m|rpm|scf|mscf|ppm|lb|lbs|gal|bar|kg|%)\b)/i.exec(s))){h=+x[1];m=+x[2]}
+    if(h>=0&&h<24&&m<60)rest=s.slice(x[0].length).replace(/^[\s\-–,،:.]+/,'');else h=null;
+    if(!rest)return null;
+    if(h==null)return {text:rest,time:null,day:dated?d:null};
+    const min=h*60+m;if(prev!=null&&prev-min>720)d=addDay(d,1);prev=min;
+    return {text:rest,time:pad(h)+':'+pad(m),day:d};
+  }).filter(Boolean);
+}
+const nums=s=>(digits(s).match(/\d+(?:[.,]\d+)*/g)||[]).map(n=>n.replace(/,/g,'')).sort().join();
+const id=u=>'h'+crc(u).toString(36)+u.length.toString(36);
+return {openBook,fillBook,parse,nums,same,id};
+})();
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const EN={'محفوظ على هذا الهاتف فقط. احفظ نسخة احتياطية بانتظام.':'Saved on this phone only. Save a backup regularly.','التطبيق جاهز للعمل بدون إنترنت.':'The app is ready to work offline.','التطبيق غير جاهز للعمل بدون إنترنت بعد. اتركه مفتوحًا وأنت متصل.':'Not ready to work offline yet. Keep it open while connected.','النص بالعربي. اضغط واكتبه بالإنجليزية قبل إرسال الملف':'This is in Arabic. Tap and write it in English before sending the file','ابدأ ملف SOE':'Start an SOE file','أدخل بيانات البئر مرة واحدة، ثم سجّل الأحداث. تخرج كلها في ملف Excel جاهز.':'Enter the well details once, then log events. They all come out in a finished Excel file.','فتح ملف Excel موجود':'Open an existing Excel file','الملفات':'Files','ملف جديد':'New file','اختر النموذج الفاضي':'Choose the empty form','في أي ملف تسجّل؟':'Which file are you logging in?','اسم ملف Excel':'Excel file name','الأحداث الجاهزة':'Ready events','حدث في كل سطر. ابدأ عنوان القسم بعلامة #':'One event per line. Start a section title with #','اسم الملف':'File name','تنزيل':'Download','تعديل بيانات الملف والأحداث الجاهزة':'Edit file details and ready events','تغيير النموذج الفاضي':'Change the empty form','بيانات الملف':'File details','اسم الشركة في الغلاف':'Company on the cover','المنصة في صفحة الأحداث':'Platform on the events page','أحداث جديدة ستُضاف: ':'New events to add: ','بيانات ناقصة: ':'Missing details: ','أحداث تحتاج مراجعة: ':'Events to check: ','النموذج: ':'Form: ','أحداث':'events','النموذج جاهز':'Form ready','لا توجد مساحة كافية لحفظ الملف على الهاتف.':'Not enough space on the phone to keep this file.','أكمل الجملة ثم اضغط سجّل':'Complete the sentence, then press Log','سجّل حدثًا':'Log an event','أحداث جاهزة: اضغط للتسجيل':'Ready events: tap to log','أحداثك الجديدة':'Your new events','موجودة في ملف Excel':'Already in the Excel file','جديدة':'New','في الملف':'In the file','القائمة':'Menu','تنزيل Excel':'Get Excel','أي بئر تسجّل؟':'Which well are you logging?','أدخل اسم البئر، ثم اكتب الأحداث. تُضاف كلها إلى ملف SOE نفسه بعد آخر صف فيه.':'Enter the well name, then type events. They are added to your own SOE file after its last row.','بئر جديدة':'New well','بحث في الأحداث':'Search events','عرض الأقدم':'Show older','صياغة الأحداث المعلّقة':'Rewrite waiting events','اليوم':'Day','الساعة (فارغة = الآن)':'Time (empty = now)','مثال: 1430 فتح البئر':'e.g. 1430 open well','سجّل':'Log','تعديل الحدث':'Edit event','التاريخ والوقت':'Date and time','الحدث':'Event','حفظ':'Save','إعادة الصياغة':'Rewrite','حذف':'Delete','إلغاء':'Cancel','بيانات البئر':'Well details','اسم البئر':'Well name','الأحداث الجاهزة (حدث في كل سطر)':'Ready events (one per line)','الآبار':'Wells','إغلاق':'Close','اختيار ملف SOE آخر لهذه البئر':'Choose another SOE file for this well','نسخ الأحداث كنص':'Copy events as text','تعديل البئر والأحداث الجاهزة':'Edit well and ready events','حفظ نسخة احتياطية':'Save a backup','استعادة نسخة احتياطية':'Restore a backup','تراجع':'Undo','تم التسجيل':'Logged','تم الحذف':'Deleted','تم الحفظ':'Saved','تم النسخ':'Copied','تعذّر النسخ':'Could not copy','تعذّر حفظ الملف. حاول مرة أخرى.':'Could not save the file. Try again.','التنزيل غير متاح في هذا التطبيق. افتح الصفحة من المتصفح.':'Downloads are unavailable in this app. Open the page in a browser.','هذا الملف ليس نسخة احتياطية صالحة':'This file is not a valid backup','تمت الاستعادة':'Restored','لا توجد نتائج':'No results','لا توجد أحداث بعد. اكتب أول حدث في الأسفل.':'No events yet. Type the first one below.','كتبتَ: ':'You typed: ','جارٍ الصياغة...':'Rewriting...','لم تُصَغ بعد':'Not rewritten yet','راجع النص والأرقام':'Check the text and numbers','أقدم من آخر حدث في الملف، وسيُضاف بعده':'Older than the last event in the file; it is added after it','تعذّرت الصياغة الآن. النص محفوظ كما كتبته.':'Could not rewrite now. Your text is saved as typed.','اختر ملف SOE الخاص بهذه البئر':'Choose the SOE file for this well','جارٍ تحميل ملف SOE...':'Loading the SOE file...','جارٍ قراءة الملف...':'Reading the file...','لم أستطع قراءة هذا الملف. اختر ملف xlsx أو xlsm فيه عمودا Time وEvents.':'Could not read this file. Choose an xlsx or xlsm file with Time and Events columns.','الملف جاهز':'File ready','أُضيفت إلى الملف: ':'Events added to the file: ','محفوظ على هذا الجهاز. جارٍ الاتصال بحسابك.':'Saved on this device. Connecting to your account.','محفوظ على هذا الجهاز فقط. احفظ نسخة احتياطية بانتظام.':'Saved on this device only. Save a backup regularly.','محفوظ في حسابك وعلى هذا الجهاز.':'Saved to your account and this device.','توجد أحداث لم تصل إلى حسابك بعد. لا تمسح بيانات المتصفح.':'Some events have not reached your account yet. Do not clear browser data.','التخزين غير متاح. ستضيع الأحداث عند إغلاق الصفحة، فانسخها قبل ذلك.':'Storage is unavailable. Events are lost when the page closes, so copy them first.'};
+const BASIC=[{"c":"Rig up","t":"Pressure tested the surface lines.","ar":"اختبار ضغط الخطوط","was":["اختبار ضغط الخطوط"]},{"c":"Rig up","t":"Started rigging up the surface equipment.","ar":"بداية تركيب المعدات","was":["بداية تركيب المعدات"]},{"c":"Rig up","t":"Finished rigging up the surface equipment.","ar":"نهاية تركيب المعدات","was":["نهاية تركيب المعدات"]},{"c":"Rig up","t":"Finished rigging up and conducted a pressure test. Test OK.","ar":"نهاية التركيب واختبار الضغط","was":[]},{"c":"Rig down","t":"Bypassed the separator.","ar":"تجاوز الفاصل باي باس","was":[]},{"c":"Rig down","t":"Bled off the line pressure.","ar":"تنفيس ضغط الخط","was":["تنفيس الخط"]},{"c":"Rig down","t":"Flushed the surface lines.","ar":"غسيل الخط الخطوط","was":["غسيل الخط","غسيل الخطوط"]},{"c":"Rig down","t":"Started rigging down the surface equipment.","ar":"بداية فك المعدات","was":["بداية فك المعدات"]},{"c":"Rig down","t":"Finished rigging down the surface equipment.","ar":"نهاية فك المعدات","was":["نهاية فك المعدات"]},{"c":"Rig down","t":"Closed wing and master valves.","ar":"قفل صمام الوينغ والماستر","was":[]},{"c":"Rig down","t":"Bled off the separator.","ar":"تنفيس الفاصل","was":["تنفيس الفاصل"]},{"c":"Mobilization","t":"Mobilized equipment to …","ar":"نقل المعدات إلى","was":[]},{"c":"Mobilization","t":"Equipment arrived at …","ar":"وصول المعدات إلى","was":[]},{"c":"Mobilization","t":"Crew and equipment left well site.","ar":"مغادرة الطاقم والمعدات الموقع","was":[]},{"c":"Mobilization","t":"Supply boat arrived.","ar":"وصول قارب باخرة الإمداد","was":["وصول قارب الإمداد"]},{"c":"Clean up","t":"Opened the well.","ar":"فتح البئر","was":["open well","فتح البئر"]},{"c":"Clean up","t":"Shut in the well.","ar":"قفل غلق سكر البئر","was":["shut in well","قفل البئر","غلق البئر","سكر البئر"]},{"c":"Clean up","t":"Diverted flow to the separator.","ar":"تحويل التدفق إلى الفاصل","was":["تحويل التدفق إلى الفاصل"]},{"c":"Clean up","t":"Diverted flow to the surge tank.","ar":"تحويل التدفق إلى خزان surge","was":[]},{"c":"Clean up","t":"Diverted flow to the flare boom.","ar":"تحويل التدفق إلى الشعلة","was":["تحويل التدفق إلى الشعلة"]},{"c":"Clean up","t":"Took a fluid sample.","ar":"أخذ عينة سائل","was":["أخذ عينة"]},{"c":"Clean up","t":"Started RIH.","ar":"بداية إنزال تنزيل في البئر","was":[]},{"c":"Clean up","t":"Started POOH.","ar":"بداية سحب طلوع من البئر","was":[]},{"c":"Clean up","t":"Started pumping.","ar":"بداية الضخ","was":["بداية الضخ"]},{"c":"Clean up","t":"Stopped pumping.","ar":"إيقاف توقف الضخ","was":["إيقاف الضخ","توقف الضخ"]},{"c":"Clean up","t":"Gradually increased Adj. choke to …","ar":"زيادة الشوك تدريجيا الخانق","was":[]},{"c":"Clean up","t":"Cycled Adj. choke.","ar":"تحريك الشوك الخانق","was":[]},{"c":"Clean up","t":"Started bleeding off CSG as per client request.","ar":"بداية تنفيس الكيسنج","was":[]},{"c":"Daily","t":"Opened PTW for day shift.","ar":"فتح تصريح العمل الوردية النهارية","was":["Open PTW Day shift","Opened PTW day shift","فتح تصريح العمل للوردية النهارية"]},{"c":"Daily","t":"Conducted daily morning safety toolbox meeting.","ar":"اجتماع السلامة الصباحي","was":["اجتماع السلامة","اجتماع السلامة الصباحي"]},{"c":"Daily","t":"Opened PTW for night shift.","ar":"فتح تصريح العمل الوردية الليلية","was":["Open PTW Night shift","Opened PTW night shift","فتح تصريح العمل للوردية الليلية"]},{"c":"Daily","t":"Monitored the operation.","ar":"مراقبة العملية","was":["Monitoring Operation","مراقبة العملية"]},{"c":"Daily","t":"Function tested the air compressor.","ar":"اختبار تشغيل ضاغط الهواء الكمبروسر","was":["Function test air compressor","اختبار الكمبروسر"]},{"c":"Daily","t":"Closed PTW.","ar":"غلق قفل تصريح العمل","was":["close PTW","غلق تصريح العمل","قفل تصريح العمل"]},{"c":"Daily","t":"Suspended operations due to bad weather.","ar":"توقف العمل بسبب سوء الأحوال الجوية الطقس","was":["توقف العمل بسبب سوء الأحوال الجوية"]},{"c":"Daily","t":"Resumed operations.","ar":"استئناف العمل","was":["استئناف العمل"]}];
+const KEY='soe-logger-v1',TPL='soe-logger-tpl';
+let S={},cur='',lang='ar',store=true,edit='',jobEdit='',undo=null,tt,ready=false;
+let quick=BASIC,tpl=null,cat='',missing='',src=null,picking='job',book=null,want='',more=6,dayTouched=false;
+const T=s=>lang==='en'?EN[s]||s:s;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const p2=n=>String(n).padStart(2,'0');
+const hm=t=>{const d=new Date(t);return p2(d.getHours())+':'+p2(d.getMinutes())};
+const ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const jobs=()=>Object.values(S).filter(r=>r.kind==='job'&&!r.del).sort((a,b)=>b.made-a.made);
+const evs=()=>Object.values(S).filter(r=>r.kind==='event'&&!r.del&&r.job===cur).sort((a,b)=>a.t-b.t||a.made-b.made);
+const okRec=r=>r&&typeof r==='object'&&typeof r.id==='string'&&/^[a-z0-9]{6,40}$/.test(r.id)&&Number.isFinite(r.u)&&(r.del===true||(r.kind==='job'&&typeof r.name==='string'&&Array.isArray(r.quick))||(r.kind==='event'&&typeof r.job==='string'&&typeof r.text==='string'&&Number.isFinite(r.t)));
+/* older records may carry readings and notes: the Excel sheet has one column for all of it */
+const full=e=>{const v=[[e.p,'psi'],[e.r,'bpm'],[e.v,'bbl'],[e.d,'ft']].filter(x=>x[0]).map(x=>x.join(' ')).join(', ');return e.text+(v?' ('+v+')':'')+(e.note?' '+e.note:'')};
+const when=e=>ymd(e.t)+' '+hm(e.t);
+
+/* storage: every record carries its update time, the newest wins; deletions stay as markers */
+function read(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const r of Object.values(o.s||{}))if(okRec(r)&&!(S[r.id]?.u>=r.u))S[r.id]=r;return o}catch{return{}}}
+function keep(){try{localStorage.setItem(KEY,JSON.stringify({s:S,cur,lang}));store=true}catch{store=false}status()}
+function put(...rs){for(const r of rs)S[r.id]={...r,u:Math.max(Date.now(),(S[r.id]?.u||0)+1)};keep();draw()}
+const kill=r=>({id:r.id,kind:r.kind,del:true});
+const timed=(p,ms=12000)=>{let t;return Promise.race([p,new Promise((_,no)=>t=setTimeout(()=>no(Error('timeout')),ms))]).finally(()=>clearTimeout(t))};
+function status(){
+  $('status').textContent=!store?T('التخزين غير متاح. ستضيع الأحداث عند إغلاق الصفحة، فانسخها قبل ذلك.'):T('محفوظ على هذا الهاتف فقط. احفظ نسخة احتياطية بانتظام.')+' '+T(ready?'التطبيق جاهز للعمل بدون إنترنت.':'التطبيق غير جاهز للعمل بدون إنترنت بعد. اتركه مفتوحًا وأنت متصل.');
+}
+
+/* the workbook of the current well */
+const key=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const fileOf=j=>j?.file;
+/* workbooks are kept on the phone in IndexedDB, apart from the events, so a big file can never crowd them out */
+const idb=(m,f)=>timed(new Promise((ok,no)=>{const q=indexedDB.open('soe-logger',1);q.onupgradeneeded=()=>q.result.createObjectStore('b');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('b',m),r=f(t.objectStore('b'));t.oncomplete=()=>{q.result.close();ok(r.result)};t.onabort=()=>{q.result.close();no(t.error)}}}));
+const keepBook=(v,b)=>idb('readwrite',s=>s.put(b,v));
+async function bytes(m){
+  let b=await idb('readonly',s=>s.get(m.v)).catch(()=>null);
+  if(!b){
+    const old='soe-logger-book:'+m.v;try{b=localStorage.getItem(old)}catch{}
+    if(!b){throw 0}
+    await keepBook(m.v,b).then(()=>localStorage.removeItem(old)).catch(()=>{});
+  }
+  return Uint8Array.from(atob(b),x=>x.charCodeAt(0));
+}
+/* takes a workbook in: the same file always gets the same id */
+async function addBook(name,u){
+  if(u.length>8e6)throw 0;
+  const B=await XL.openBook(u);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));
+  const b=btoa(s),v=XL.id(u),n=Math.ceil(b.length/18e4);
+  try{await keepBook(v,b)}catch{throw{space:true}}
+  B.file=name;return{B,file:{name,v,n}};
+}
+/* the empty form and the ready events, remembered for the next opening */
+function remember(){try{localStorage.setItem(TPL,JSON.stringify({tpl,quick:quick===BASIC?null:quick}))}catch{}}
+function recall(){try{const o=JSON.parse(localStorage.getItem(TPL)||'{}');if(o.tpl?.v)tpl=o.tpl;if(Array.isArray(o.quick)&&o.quick.length)quick=o.quick}catch{}}
+/* workbooks no file uses any more go at the start, never while an undo is still possible */
+function tidy(){const use=new Set([tpl?.v,...jobs().map(j=>j.file?.v)]);idb('readwrite',s=>{const q=s.getAllKeys();q.onsuccess=()=>q.result.forEach(k=>use.has(k)||s.delete(k));return q}).catch(()=>{});try{localStorage.removeItem('soe-logger-book')}catch{}}
+async function loadBook(){
+  const m=fileOf(S[cur]);
+  if(!m){want='';if(book){book=null;draw()}return}
+  if(m.v===want||m.v===missing)return;want=m.v;book=null;draw();
+  try{const B=await XL.openBook(await bytes(m));if(want===m.v){book=B;book.file=m.name;draw()}}
+  catch{if(want===m.v){want='';missing=m.v;draw()}}
+}
+const pick=m=>{picking=m;$('xl').click()};
+$('xl').onchange=async ev=>{
+  const f=ev.target.files[0],mode=picking;ev.target.value='';if(!f)return;$('menuDlg').close();$('listDlg').close();toast(T('جارٍ قراءة الملف...'));
+  try{
+    let name=f.name,u=new Uint8Array(await f.arrayBuffer());
+    if(/\.json$/i.test(name)){const o=JSON.parse(new TextDecoder().decode(u));if(o.app!=='soe-setup'||mode!=='tpl')throw 0;name=o.name;u=Uint8Array.from(atob(o.b),x=>x.charCodeAt(0));if(Array.isArray(o.quick)&&o.quick.every(q=>typeof q?.t==='string'))quick=o.quick}
+    const{B,file}=await addBook(name,u);missing='';
+    if(mode==='tpl'){tpl=file;remember();names();chips();toast(T('النموذج جاهز'));if(!S[cur])openJob('',{file,head:B.head,blank:true})}
+    else if(mode==='open'){$('toast').hidden=true;openJob('',{file,head:B.head})}
+    else{book=B;want=file.v;put({...S[cur],file});draw();toast(T('الملف جاهز')+' · '+name)}
+  }catch(e){toast(T(e?.space?'لا توجد مساحة كافية لحفظ الملف على الهاتف.':'لم أستطع قراءة هذا الملف. اختر ملف xlsx أو xlsm فيه عمودا Time وEvents.'))}
+};
+async function newFile(){
+  if(!tpl)return pick('tpl');
+  $('listDlg').close();toast(T('جارٍ تحميل ملف SOE...'));
+  try{const B=await XL.openBook(await bytes(tpl));$('toast').hidden=true;openJob('',{file:tpl,head:B.head,blank:true})}
+  catch{tpl=null;names();toast(T('اختر النموذج الفاضي'))}
+}
+function names(){for(const e of document.querySelectorAll('.nw'))e.textContent=T(tpl?'ملف جديد':'اختر النموذج الفاضي')}
+
+/* export: the file is prepared while the name is being checked */
+const clean=s=>s.replace(/\.xls[xm]$/i,'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').trim().slice(0,120);
+const outName=j=>j.out||clean(book?.file||j.file?.name||'SOE')+' - '+ymd(Date.now());
+let ready4=null;
+$('get').onclick=()=>{
+  const j=S[cur];if(!book)return want?toast(T('جارٍ تحميل ملف SOE...')):pick('job');
+  const L=evs();ready4=XL.fillBook(book,L.map(e=>({when:when(e),text:full(e)})),j.info||{});ready4.catch(()=>{});
+  $('gName').value=outName(j);$('gInfo').textContent='';ready4.then(r=>$('gInfo').textContent=T('أحداث جديدة ستُضاف: ')+r.added,()=>{});
+  const no=j.blank?FIELDS.filter(([k])=>!j.info?.[k]).map(f=>label(f,book.head)):[],bad=L.filter(e=>e.st&&e.st!=='ok').length;
+  $('gWarn').textContent=[no.length?T('بيانات ناقصة: ')+no.join('، '):'',bad?T('أحداث تحتاج مراجعة: ')+bad:''].filter(Boolean).join(' · ');
+  $('getDlg').showModal();
+};
+$('getForm').onsubmit=async e=>{
+  e.preventDefault();const j=S[cur],n=clean($('gName').value);if(!n){$('gName').value='';return $('getForm').reportValidity()}
+  if(n!==clean(outName(j)))put({...j,out:n});
+  try{const r=await ready4;$('getDlg').close();if(await save(n+'.xlsx',r.blob))toast(T('أُضيفت إلى الملف: ')+r.added)}
+  catch{$('getDlg').close();toast(T('تعذّر حفظ الملف. حاول مرة أخرى.'))}
+};
+async function save(filename,data){
+  /* on a phone the share sheet offers Files, WhatsApp and mail; elsewhere it is a normal download */
+  const f=new File([data],filename,{type:data.type||'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){
+    try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')return false}
+  }
+  const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);
+  return true;
+}
+
+/* drawing: red tiles are new events, grey ones are already in the workbook */
+const mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dm=d=>d?+d.slice(8,10)+' '+mon[+d.slice(5,7)-1]:'';
+function draw(){
+  if(!S[cur]||S[cur].del){cur=jobs()[0]?.id||''}
+  const j=S[cur];
+  $('empty').hidden=!!j;$('work').hidden=$('bar').hidden=$('get').hidden=!j;
+  for(const i of['mCopy','mEdit'])$(i).hidden=!j;
+  $('tag').textContent=j?.name||'';
+  if(!j)return;
+  $('jobBtn').innerHTML=`<bdi>${esc(j.name)}</bdi>`;$('jobBtn').classList.toggle('long',j.name.length>8);
+  const m=fileOf(j);if(m&&m.v!==want&&!book)loadBook();
+  $('fileLine').innerHTML=book?`<bdi>${esc(j.out||book.file)}</bdi>`:esc(T(m&&m.v!==missing?'جارٍ تحميل ملف SOE...':'اختر ملف SOE الخاص بهذه البئر'));
+  const O=book?.evs||[],known=new Set(O.map(e=>e.when+'|'+XL.same(e.text))),f=$('find').value.trim().toLowerCase(),last=O.at(-1)?.when||'';
+  const L=evs().filter(e=>!known.has(when(e)+'|'+XL.same(full(e)))),hit=t=>!f||t.toLowerCase().includes(f);
+  $('meta').textContent=T('جديدة')+': '+L.length+(O.length?'  ·  '+T('في الملف')+': '+O.length:'');
+  const old=O.filter(e=>hit(e.text)),shown=old.slice(f?-100:-more);
+  $('older').hidden=!!f||old.length<=shown.length;$('inFile').hidden=!shown.length;
+  /* newest first, one heading a day */
+  let day='';
+  const row=(d,t,x,extra,open)=>{const n=d!==day;day=d;return`${n?`<p class="day">${dm(d)}</p>`:''}<${open?'button type="button" data-e="'+esc(open)+'"':'div'} class="r${open?'':' old'}"><time>${esc(t)}</time><span><span dir="auto">${esc(x)}</span>${extra}</span></${open?'button':'div'}>`};
+  const N=L.filter(e=>hit(full(e))).reverse();
+  $('rows').innerHTML=N.map(e=>{
+    const s=e.st==='ar'?'النص بالعربي. اضغط واكتبه بالإنجليزية قبل إرسال الملف':last&&when(e)<last?'أقدم من آخر حدث في الملف، وسيُضاف بعده':'';
+    return row(ymd(e.t),hm(e.t),full(e),s?`<small dir="${lang==='en'?'ltr':'rtl'}">${esc(T(s))}</small>`:'',e.id)}).join('');
+  day='';$('oldRows').innerHTML=shown.reverse().map(e=>row(e.when.slice(0,10),e.when.slice(11),e.text,'','')).join('');
+  $('none').hidden=!!N.length;$('none').textContent=T(f?'لا توجد نتائج':'لا توجد أحداث بعد. اكتب أول حدث في الأسفل.');
+  chips();
+}
+/* a custom list is plain lines; a line starting with # opens a section */
+const lines=L=>{let c='';return L.flatMap(q=>{const h=(q.c||'')!==c;c=q.c||'';return[...(h?['# '+c]:[]),q.t]})};
+const lang3=t=>/[\u0600-\u06ff]/.test(t)?'ar':'ok';
+const list=()=>{if(!S[cur]?.custom)return quick;let c='';return S[cur].quick.flatMap(t=>{if(t.startsWith('#')){c=t.replace(/^#+\s*/,'');return[]}return[{...quick.find(q=>q.t===t),t,c}]})};
+const icon=t=>/PTW|permit/i.test(t)?'doc':/mobiliz|arrived|left/i.test(t)?'go':/rig/i.test(t)?'rig':/meeting|crew|team/i.test(t)?'men':/monitor|observ|inspect/i.test(t)?'eye':/test|pressure/i.test(t)?'dial':'valve';
+let shownChips='';
+/* the rail holds every ready event; matches for the words being typed show above the field */
+function chips(){
+  const Q=list(),all=Q.map(q=>q.t),C=[...new Set(Q.map(q=>q.c||''))];if(!C.includes(cat))cat=C[0]||'';
+  $('cats').hidden=C.length<2;$('cats').innerHTML=C.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c||'…')}</button>`).join('');
+  const h=Q.filter(q=>(q.c||'')===cat).map(q=>q.t).map(t=>`<button type="button" data-q="${esc(t)}"><svg class="i" aria-hidden="true"><use href="#s-${icon(t)}"/></svg><span>${esc(t)}</span></button>`).join('');
+  if(h!==shownChips){shownChips=h;$('chips').innerHTML=h;$('chips').scrollLeft=0}
+  $('ready').hidden=!all.length;
+  const w=($('text').value.split('\n').at(-1)).toLowerCase().replace(/^[\d٠-٩:]+\s*/,'').split(/\s+/).filter(Boolean),ok=x=>w.every(y=>x.toLowerCase().includes(y));
+  /* also wording this person already used in their own file, newest first */
+  const own=w.length&&w.join('').length>1?[...new Set((book?.evs||[]).slice().reverse().map(e=>e.text.trim()).filter(t=>t.length<160&&ok(t)))]:[];
+  const hit=w.length?[...new Set([...list().filter(q=>ok(q.t+' '+(q.ar||''))).map(q=>q.t),...own])].slice(0,12):[];
+  $('sug').hidden=!hit.length;$('sug').innerHTML=hit.map(t=>`<button type="button" data-q="${esc(t)}">${esc(t)}</button>`).join('');
+}
+function words(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';
+  for(const e of document.querySelectorAll('[data-t]')){e.k??=e.textContent;e.textContent=T(e.k)}
+  for(const e of document.querySelectorAll('[data-p]')){e.placeholder=T(e.dataset.p);e.setAttribute('aria-label',e.placeholder)}
+  for(const e of document.querySelectorAll('[data-a]'))e.setAttribute('aria-label',T(e.dataset.a));
+  names();$('mLang').textContent=lang==='en'?'العربية':'English';status();draw();
+}
+function toast(m,fn){undo=fn||null;const b=$('toast');b.firstChild.textContent=m;b.lastChild.hidden=!fn;b.hidden=false;clearTimeout(tt);tt=setTimeout(()=>b.hidden=true,fn?7000:3500)}
+$('toast').lastChild.onclick=()=>{const f=undo;$('toast').hidden=true;undo=null;f?.()};
+
+/* logging */
+const today=()=>{if(!dayTouched)$('day').value=ymd(Date.now());$('day').classList.toggle('set',$('day').value!==ymd(Date.now()))};
+const grow=()=>{const x=$('text');x.style.height='auto';x.style.height=Math.min(140,x.scrollHeight+4)+'px'};
+function log(src){
+  const d=$('day').value||ymd(Date.now()),tm=$('time').value.slice(0,5),known=new Map(quick.concat(list()).flatMap(q=>[q.t,...(q.was||[])].map(x=>[XL.same(x),q.t])));
+  const got=XL.parse(src,d).map((e,i)=>{
+    const n=Date.now()+i,k=known.get(XL.same(e.text)),c=e.time||tm,dd=e.day||d;
+    return{id:uid(),kind:'event',job:cur,raw:e.text,text:k||e.text,st:k?'ok':lang3(e.text),made:n,t:c?new Date(dd+'T'+c).getTime():dd===ymd(n)?Date.now():new Date(dd+'T'+hm(n)).getTime()};
+  });
+  if(!got.length)return false;
+  put(...got);$('time').value='';$('find').value='';draw();
+  toast(T('تم التسجيل')+' '+hm(got[0].t)+(got.length>1?' · '+got.length:''),()=>put(...got.map(kill)));
+  $('rows').querySelector(`[data-e="${got[0].id}"]`)?.scrollIntoView({block:'center'});return true;
+}
+$('bar').onsubmit=e=>{e.preventDefault();if(log($('text').value)){$('text').value='';grow();chips()}else $('text').focus()};
+$('chips').onclick=$('sug').onclick=e=>{
+  const b=e.target.closest('[data-q]');if(!b)return;
+  /* a time already typed goes with the tapped event; earlier typed lines are logged too */
+  const L=$('text').value.split('\n'),t=/^\s*([\d٠-٩]{1,2}:?[\d٠-٩]{2})(?=\s|$)/.exec(L.at(-1));const q=b.dataset.q,part=/\s*…$/.test(q);L[L.length-1]=(t?t[1]+' ':'')+q.replace(/…$/,'');
+  /* a phrase ending in … waits for the place or the number */
+  if(part){const x=$('text');x.value=L.join('\n');grow();chips();x.focus();x.setSelectionRange(x.value.length,x.value.length);return toast(T('أكمل الجملة ثم اضغط سجّل'))}
+  log(L.join('\n'));$('text').value='';grow();chips();
+};
+$('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;chips()}};
+$('text').oninput=()=>{grow();chips()};
+$('day').oninput=()=>{dayTouched=!!$('day').value&&$('day').value!==ymd(Date.now());today()};
+$('find').oninput=()=>draw();
+$('older').onclick=()=>{more+=40;draw()};
+
+/* one event */
+const local=t=>ymd(t)+'T'+hm(t);
+function openEv(id){
+  const e=S[id];if(!e||e.del)return;edit=id;
+  /* a time typed at the start of an unwritten event is most likely its real time */
+  const q=e.st&&e.st!=='new'?null:XL.parse(e.text,ymd(e.t))[0];
+  $('eText').value=q?.time?full({...e,text:q.text}):full(e);$('eTime').value=q?.time?q.day+'T'+q.time:local(e.t);
+  $('eRaw').textContent=e.raw&&e.raw!==e.text?T('كتبتَ: ')+e.raw:'';$('evDlg').showModal();
+}
+function change(){
+  const o=S[edit],text=$('eText').value.trim(),v=$('eTime').value;
+  if(!text||!v)return $('evForm').reportValidity();
+  $('evDlg').close();if(!o||o.del)return;
+  const n={id:o.id,kind:'event',job:o.job,made:o.made,raw:o.raw||text,text,st:lang3(text),t:v===local(o.t)?o.t:new Date(v).getTime()};
+  put(n);toast(T('تم الحفظ'),()=>put(o));
+}
+$('evForm').onsubmit=e=>{e.preventDefault();change()};
+$('eDel').onclick=()=>{const e=S[edit];$('evDlg').close();put(kill(e));toast(T('تم الحذف'),()=>put(e))};
+$('rows').onclick=e=>{const b=e.target.closest('[data-e]');if(b)openEv(b.dataset.e)};
+
+/* files: each one is a well with its details, its name and its events */
+const FIELDS=[['client','اسم الشركة في الغلاف'],['field','Field'],['rig','Rig'],['well','Well'],['type','Well Type'],['date','Test Date'],['report','Report Number'],['platform','المنصة في صفحة الأحداث'],['rep','Client Representative'],['os','Service Representative']];
+const label=([k,t],h)=>k==='report'&&!/job/i.test(h?.[k]?.label||'')?T(h?.[k]?.label||t)+' / JOBID':h?.[k]?.label||T(t);
+const FRESH=['well','date','report'];let first={},named=false;
+const fid=k=>k==='well'?'jName':'f-'+k;
+function form(h){$('jInfo').innerHTML=FIELDS.map(f=>`<label><span>${esc(label(f,h))}</span><input id="${fid(f[0])}" dir="auto" autocomplete="off"${f[0]==='well'?' required':''}></label>`).join('')}
+const auto=()=>{const g=k=>$(fid(k)).value.trim(),d=new Date(),a=src.file.name.split('_')[0];return clean([src.file.name.includes('_')?a:'SOE',g('platform'),g('well').replace(/[^\p{L}\p{N}]/gu,''),mon[d.getMonth()]+'-'+String(d.getFullYear()).slice(2),/(\d+)\D*$/.exec(g('report'))?.[1]].filter(Boolean).join('_'))};
+function openJob(id,from){
+  const j=S[id],m=fileOf(j);jobEdit=j?id:'';src=from||(j?{file:m||null,head:id===cur&&book?book.head:{},blank:j.blank}:{file:null,head:{}});
+  const h=src.head||{},last=jobs().find(x=>x.info&&x.blank)?.info;form(h);
+  for(const[k]of FIELDS){const i=$(fid(k));
+    i.value=j?(k==='well'?j.name:j.info?.[k]??h[k]?.v??''):src.blank?(FRESH.includes(k)?'':last?.[k]??h[k]?.v??''):h[k]?.v??'';
+    if(src.blank)i.placeholder=h[k]?.v||'';first[k]=i.value;
+    /* a file with no place for a detail does not ask for it */
+    i.closest('label').hidden=k!=='well'&&Object.keys(h).length>0&&!h[k]}
+  $('jobT').textContent=T(j?'بيانات الملف':'ملف جديد');$('jSrc').textContent=src.file?T(src.blank?'النموذج: ':'')+src.file.name:'';
+  named=!!j?.out;$('jOut').value=j?.out||(src.blank?auto():'');$('jOut').placeholder=j?outName(j):src.file?clean(src.file.name):'';
+  $('jQuick').value=(j?.custom?j.quick:lines(quick)).join('\n');$('jMore').open=false;$('jDel').hidden=!j;$('jobDlg').showModal();
+}
+$('jInfo').oninput=()=>{if(src?.blank&&!named)$('jOut').value=auto()};
+$('jOut').oninput=()=>named=!!$('jOut').value.trim();
+$('jobForm').onsubmit=e=>{
+  e.preventDefault();const name=$('jName').value.trim();if(!name){$('jName').value='';return $('jName').reportValidity()}
+  const o=S[jobEdit],q=$('jQuick').value.split('\n').map(s=>s.trim()).filter(Boolean),custom=q.join('\n')!==lines(quick).join('\n');
+  /* a new file writes every detail; a file that already had its own is changed only where the person changed it */
+  const info={...o?.info};for(const[k]of FIELDS){const v=$(fid(k)).value.trim();if(src?.blank||v!==first[k])info[k]=v}
+  const j={...(o&&!o.del?o:{id:uid(),kind:'job',made:Date.now()}),name,quick:q,custom,info,out:clean($('jOut').value)};
+  if(src?.file&&!o)j.file=src.file;if(src?.blank)j.blank=true;
+  go(j.id);$('jobDlg').close();put(j);loadBook();
+};
+const go=id=>{if(id!==cur){cur=id;book=null;want='';more=6;$('find').value=''}};
+$('jDel').onclick=()=>{const j=S[jobEdit],all=[j,...Object.values(S).filter(r=>r.job===j.id&&!r.del)];$('jobDlg').close();book=null;want='';put(...all.map(kill));loadBook();toast(T('تم الحذف')+' · '+j.name,()=>{go(j.id);put(...all);loadBook()})};
+$('first').onclick=$('newJob').onclick=()=>newFile();
+$('first2').onclick=$('openXl').onclick=()=>pick('open');
+function files(){
+  const n={};for(const r of Object.values(S))if(r.kind==='event'&&!r.del)n[r.job]=(n[r.job]||0)+1;
+  $('jobs').innerHTML=jobs().map(j=>`<button type="button" class="who" data-j="${esc(j.id)}" aria-current="${j.id===cur}"><i>${esc((/\d+/.exec(j.name)||[j.name.trim()])[0].slice(0,3))}</i><bdi>${esc(j.name)}</bdi><small><bdi>${esc(j.out||fileOf(j)?.name||'')}</bdi><br>${n[j.id]||0} ${esc(T('أحداث'))}</small></button>`).join('');
+  $('listDlg').showModal();
+}
+$('jobBtn').onclick=$('wells').onclick=files;
+$('jobs').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;go(b.dataset.j);keep();draw();loadBook();$('listDlg').close()};
+
+/* menu */
+$('write').onclick=()=>$('text').focus();
+const solid=()=>document.querySelector('header').classList.toggle('solid',scrollY>90);addEventListener('scroll',solid,{passive:true});
+const shut=()=>$('menuDlg').close();
+$('menuBtn').onclick=()=>{status();$('menuDlg').showModal()};
+$('mTpl').onclick=()=>pick('tpl');
+$('mCopy').onclick=async()=>{
+  let day='';const t=['Sequence of events',S[cur].name,...evs().flatMap(e=>{const d=ymd(e.t),n=d!==day;day=d;return[...(n?['',d]:[]),hm(e.t)+'  '+full(e)]})].join('\n');
+  shut();try{await navigator.clipboard.writeText(t);toast(T('تم النسخ'))}catch{
+  const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();toast(T(ok?'تم النسخ':'تعذّر النسخ'))}};
+$('mEdit').onclick=()=>{shut();openJob(cur)};
+$('mBackup').onclick=()=>{save('SOE-backup-'+ymd(Date.now())+'.json',new Blob([JSON.stringify({app:KEY,records:Object.values(S).filter(r=>!r.del)})],{type:'application/json'}));shut()};
+$('mRestore').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;shut();
+  try{const o=JSON.parse(await f.text());if(o.app!==KEY||!Array.isArray(o.records)||!o.records.every(okRec))throw 0;
+    const add=o.records.filter(r=>!S[r.id]||S[r.id].del||r.u>S[r.id].u);missing='';put(...add);loadBook();toast(T('تمت الاستعادة')+' · '+add.length)}
+  catch{toast(T('هذا الملف ليس نسخة احتياطية صالحة'))}
+};
+$('mLang').onclick=()=>{lang=lang==='en'?'ar':'en';keep();words()};
+for(const b of document.querySelectorAll('[data-x]'))b.onclick=()=>b.closest('dialog').close();
+
+const ro=new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px'));ro.observe(document.querySelector('header'));
+/* start; an update of the page puts back what was being typed */
+form();const ids=['text','time','find','eText','eTime','jQuick','jOut','gName',...FIELDS.map(f=>fid(f[0]))];
+function start(d={}){
+  const o=read();cur=o.cur||'';lang=o.lang==='en'?'en':'ar';recall();words();
+  if(d?.v){
+    if(d.open==='evDlg'&&S[d.edit])openEv(d.edit);
+    if(d.open==='jobDlg'&&(!d.jobEdit||S[d.jobEdit]))openJob(d.jobEdit,d.src);
+    for(const i of ids)if(d.v[i]!=null)$(i).value=d.v[i];
+    if(d.day){dayTouched=true;$('day').value=d.day}draw();
+  }
+  /* with more than one file, ask which one before anything is logged */
+  else if(jobs().length>1)files();
+  tidy();today();grow();loadBook();
+}
+addEventListener('storage',e=>{if(e.key===KEY){read();draw()}});
+setInterval(today,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){today();if(!book)loadBook()}});
+start();
+navigator.storage?.persist?.().catch(()=>{});
+/* sw.js keeps this page on the phone so it opens with no network */
+if('serviceWorker'in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.serviceWorker.ready.then(()=>caches.match('./')).then(r=>{ready=!!r;status()}).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
